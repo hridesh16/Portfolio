@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hridesh Roshan Mund — Product & Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #080909;
+  --bg2:       #0d0f10;
+  --bg3:       #131618;
+  --bg4:       #181c1e;
+  --border:    rgba(255,255,255,0.06);
+  --border2:   rgba(255,255,255,0.11);
+  --text:      #eceae3;
+  --muted:     #72706a;
+  --faint:     #2e3133;
+  --accent:    #00d4aa;
+  --accent2:   #009e7e;
+  --gold:      #d4a843;
+  --blue:      #4a9eff;
+  --serif:     'Playfair Display', serif;
+  --mono:      'JetBrains Mono', monospace;
+  --sans:      'Outfit', sans-serif;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── Ambient background glow ── */
+.ambient {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  animation: drift 12s ease-in-out infinite alternate;
+}
+.ambient-1 { width:600px; height:600px; background:#00d4aa; top:-200px; left:-150px; animation-duration:14s; }
+.ambient-2 { width:500px; height:500px; background:#4a9eff; bottom:-150px; right:-100px; animation-duration:18s; animation-delay:-6s; }
+.ambient-3 { width:300px; height:300px; background:#d4a843; top:40%; left:60%; animation-duration:10s; animation-delay:-3s; opacity:0.06; }
+
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(40px,30px) scale(1.08); }
+}
+
+/* ── Noise grain ── */
+body::after {
+  content:'';
+  position:fixed; inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none; z-index:0; opacity:0.5;
+}
+
+/* ── Nav ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.1rem 4rem;
+  border-bottom:1px solid var(--border);
+  background:rgba(8,9,9,0.8);
+  backdrop-filter:blur(16px);
+  transition:padding 0.3s;
+}
+nav.scrolled { padding:0.8rem 4rem; }
+
+.nav-logo {
+  font-family:var(--mono);
+  font-size:13px;
+  color:var(--accent);
+  letter-spacing:0.06em;
+}
+
+.nav-links { display:flex; gap:2.5rem; list-style:none; }
+.nav-links a {
+  font-family:var(--mono); font-size:11px;
+  color:var(--muted); text-decoration:none;
+  letter-spacing:0.08em; text-transform:uppercase;
+  transition:color 0.2s;
+  position:relative;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-3px; left:0; right:0;
+  height:1px; background:var(--accent);
+  transform:scaleX(0); transition:transform 0.2s;
+}
+.nav-links a:hover { color:var(--accent); }
+.nav-links a:hover::after { transform:scaleX(1); }
+
+/* ── Hero ── */
+.hero {
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:9rem 4rem 5rem;
+  position:relative; z-index:1;
+}
+
+.hero-inner {
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:5rem; align-items:center;
+  max-width:1140px; width:100%;
+}
+
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px;
+  color:var(--accent); letter-spacing:0.1em; text-transform:uppercase;
+  border:1px solid rgba(0,212,170,0.2);
+  background:rgba(0,212,170,0.05);
+  padding:5px 14px; border-radius:2px;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.8s ease both;
+}
+
+.pulse { width:7px; height:7px; border-radius:50%; background:var(--accent); animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.35;transform:scale(0.75)} }
+
+h1 {
+  font-family:var(--serif);
+  font-size:clamp(3.2rem,4.5vw,5rem);
+  font-weight:400; line-height:1.05;
+  color:var(--text); margin-bottom:1.5rem;
+  animation:fadeUp 0.8s 0.15s ease both;
+}
+
+h1 .accent { color:var(--accent); font-style:italic; }
+h1 .line2 { display:block; }
+
+.hero-role {
+  font-family:var(--mono); font-size:13px;
+  color:var(--gold); letter-spacing:0.06em;
+  margin-bottom:1.25rem;
+  animation:fadeUp 0.8s 0.25s ease both;
+}
+
+.hero-desc {
+  font-size:15px; color:var(--muted);
+  line-height:1.85; max-width:500px;
+  margin-bottom:2.5rem;
+  animation:fadeUp 0.8s 0.35s ease both;
+}
+
+.hero-stats {
+  display:flex; gap:2.5rem; margin-bottom:2.5rem;
+  animation:fadeUp 0.8s 0.45s ease both;
+}
+
+.stat-val {
+  font-family:var(--serif); font-size:2rem;
+  color:var(--text); line-height:1;
+}
+.stat-label {
+  font-family:var(--mono); font-size:10px;
+  color:var(--muted); letter-spacing:0.08em;
+  text-transform:uppercase; margin-top:4px;
+}
+
+.hero-cta {
+  display:flex; gap:12px; flex-wrap:wrap;
+  animation:fadeUp 0.8s 0.55s ease both;
+}
+
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:0.8rem 2rem;
+  background:var(--accent); color:#030f0c;
+  font-family:var(--mono); font-size:12px; font-weight:500;
+  text-decoration:none; letter-spacing:0.05em;
+  border-radius:2px;
+  transition:background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  background:#00f0c2; transform:translateY(-2px);
+  box-shadow:0 8px 30px rgba(0,212,170,0.25);
+}
+
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:0.8rem 2rem;
+  border:1px solid var(--border2); color:var(--muted);
+  font-family:var(--mono); font-size:12px;
+  text-decoration:none; letter-spacing:0.05em;
+  border-radius:2px;
+  transition:border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.btn-ghost:hover { border-color:var(--accent); color:var(--accent); transform:translateY(-2px); }
+
+/* ── Terminal ── */
+.terminal {
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:8px; overflow:hidden;
+  animation:fadeUp 0.9s 0.3s ease both;
+  position:relative;
+}
+
+.terminal::before {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(0,212,170,0.03) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+.t-bar {
+  display:flex; align-items:center; gap:7px;
+  padding:11px 16px;
+  background:var(--bg3);
+  border-bottom:1px solid var(--border);
+}
+
+.t-dot { width:11px; height:11px; border-radius:50%; }
+
+.t-title {
+  font-family:var(--mono); font-size:11px;
+  color:var(--muted); margin-left:6px;
+  letter-spacing:0.04em;
+}
+
+.t-body {
+  padding:1.4rem 1.5rem;
+  font-family:var(--mono); font-size:12.5px;
+  line-height:1.95;
+}
+
+.t-prompt { color:var(--accent); }
+.t-path   { color:var(--blue); }
+.t-cmd    { color:var(--text); }
+.t-out    { color:var(--muted); padding-left:1rem; }
+.t-key    { color:var(--gold); }
+.t-val    { color:var(--text); }
+.t-str    { color:#9de59d; }
+.t-num    { color:var(--blue); }
+.t-comment{ color:#3d5a4e; }
+
+.cursor {
+  display:inline-block; width:7px; height:13px;
+  background:var(--accent); vertical-align:middle;
+  margin-left:2px;
+  animation:blink 1.1s step-end infinite;
+}
+@keyframes blink { 50%{opacity:0;} }
+
+/* ── Section ── */
+section {
+  position:relative; z-index:1;
+  padding:6rem 4rem;
+  max-width:1140px; margin:0 auto;
+}
+
+.s-label {
+  font-family:var(--mono); font-size:10px;
+  color:var(--accent); letter-spacing:0.16em;
+  text-transform:uppercase;
+  display:flex; align-items:center; gap:10px;
+  margin-bottom:0.6rem;
+}
+.s-label::before { content:''; width:20px; height:1px; background:var(--accent); }
+
+h2 {
+  font-family:var(--serif);
+  font-size:clamp(1.9rem,3vw,2.8rem);
+  font-weight:400; color:var(--text);
+  margin-bottom:3rem;
+}
+
+hr.div {
+  border:none; border-top:1px solid var(--border);
+  margin:0 4rem;
+}
+
+/* ── Projects ── */
+.projects-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;
+  border:1px solid var(--border); border-radius:6px; overflow:hidden;
+}
+
+.project-card {
+  background:var(--bg2);
+  padding:2rem;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  position:relative; overflow:hidden;
+  text-decoration:none; display:block;
+  transition:background 0.25s;
+}
+
+.project-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+
+.project-card:hover { background:var(--bg3); }
+.project-card:hover::before { opacity:1; }
+.project-card:hover .p-arrow { opacity:1; transform:translate(0,0); }
+
+.p-num {
+  font-family:var(--mono); font-size:10px;
+  color:var(--faint); letter-spacing:0.06em;
+  margin-bottom:1rem;
+}
+
+.p-title {
+  font-family:var(--serif); font-size:1.25rem;
+  color:var(--text); margin-bottom:0.6rem; line-height:1.3;
+}
+
+.p-desc {
+  font-size:13px; color:var(--muted);
+  line-height:1.75; margin-bottom:1.25rem;
+}
+
+.p-tags { display:flex; flex-wrap:wrap; gap:5px; }
+.p-tag {
+  font-family:var(--mono); font-size:10px;
+  color:var(--accent2);
+  background:rgba(0,212,170,0.07);
+  border:1px solid rgba(0,212,170,0.15);
+  padding:2px 8px; border-radius:2px;
+}
+
+.p-arrow {
+  position:absolute; top:1.75rem; right:1.75rem;
+  color:var(--accent); font-size:18px;
+  opacity:0; transform:translate(-4px,4px);
+  transition:opacity 0.2s, transform 0.2s;
+}
+
+/* ── Stack ── */
+.stack-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  border:1px solid var(--border); border-radius:6px; overflow:hidden;
+}
+
+.stack-cell {
+  background:var(--bg2); padding:1.4rem 1.6rem;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  transition:background 0.2s;
+}
+.stack-cell:hover { background:var(--bg3); }
+
+.s-cat {
+  font-family:var(--mono); font-size:10px;
+  color:var(--accent); letter-spacing:0.1em;
+  text-transform:uppercase; margin-bottom:10px;
+}
+
+.s-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.s-tag {
+  font-family:var(--mono); font-size:11px;
+  color:var(--muted);
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--faint);
+  padding:3px 9px; border-radius:2px;
+  transition:color 0.15s, border-color 0.15s;
+}
+.s-tag:hover { color:var(--text); border-color:var(--border2); }
+
+/* ── Experience timeline ── */
+.timeline { position:relative; }
+
+.timeline::before {
+  content:'';
+  position:absolute; left:11px; top:8px; bottom:8px;
+  width:1px; background:var(--border2);
+}
+
+.t-item {
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:1.75rem;
+  padding-bottom:2.5rem;
+  position:relative;
+}
+
+.t-item:last-child { padding-bottom:0; }
+
+.t-dot-wrap { display:flex; flex-direction:column; align-items:center; }
+
+.t-node {
+  width:24px; height:24px; border-radius:50%;
+  border:1.5px solid var(--accent);
+  background:var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; z-index:1;
+  transition:background 0.3s;
+}
+
+.t-node-inner {
+  width:8px; height:8px; border-radius:50%;
+  background:var(--accent);
+  animation:nodePulse 3s ease-in-out infinite;
+}
+
+@keyframes nodePulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.t-content {
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:1.5rem 1.75rem;
+  transition:border-color 0.2s, background 0.2s;
+}
+
+.t-content:hover {
+  border-color:var(--border2);
+  background:var(--bg3);
+}
+
+.t-header { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:0.5rem; }
+
+.t-role {
+  font-family:var(--serif); font-size:1.15rem;
+  color:var(--text); font-weight:400;
+}
+
+.t-period {
+  font-family:var(--mono); font-size:11px;
+  color:var(--muted); white-space:nowrap;
+  padding:3px 10px;
+  border:1px solid var(--border);
+  border-radius:2px;
+}
+
+.t-company {
+  font-family:var(--mono); font-size:12px;
+  color:var(--accent); margin-bottom:0.75rem;
+}
+
+.t-desc {
+  font-size:13px; color:var(--muted); line-height:1.8;
+}
+
+.t-bullets { margin-top:0.75rem; list-style:none; display:flex; flex-direction:column; gap:4px; }
+.t-bullets li {
+  font-size:13px; color:var(--muted);
+  padding-left:16px; position:relative; line-height:1.7;
+}
+.t-bullets li::before {
+  content:'›'; position:absolute; left:0;
+  color:var(--accent); font-size:14px;
+}
+
+/* ── Education ── */
+.edu-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  border:1px solid var(--border); border-radius:6px; overflow:hidden;
+}
+
+.edu-card {
+  background:var(--bg2); padding:1.75rem;
+  border-right:1px solid var(--border);
+  position:relative; overflow:hidden;
+  transition:background 0.2s;
+}
+
+.edu-card:hover { background:var(--bg3); }
+
+.edu-card::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0;
+  height:2px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.edu-card:hover::after { opacity:1; }
+
+.edu-year {
+  font-family:var(--mono); font-size:11px;
+  color:var(--accent); margin-bottom:10px;
+  letter-spacing:0.04em;
+}
+
+.edu-degree {
+  font-family:var(--serif); font-size:1.05rem;
+  color:var(--text); margin-bottom:6px; line-height:1.3;
+}
+
+.edu-school {
+  font-family:var(--mono); font-size:11px;
+  color:var(--muted); line-height:1.6;
+}
+
+/* ── Contact ── */
+.contact-wrap {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5rem; align-items:start;
+}
+
+.avail-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--mono); font-size:11px;
+  color:var(--accent); letter-spacing:0.06em;
+  border:1px solid rgba(0,212,170,0.2);
+  background:rgba(0,212,170,0.05);
+  padding:5px 14px; border-radius:2px;
+  margin-bottom:1.5rem;
+}
+
+.contact-heading {
+  font-family:var(--serif); font-size:1.6rem;
+  color:var(--text); margin-bottom:1rem; font-weight:400;
+}
+
+.contact-desc {
+  font-size:14px; color:var(--muted); line-height:1.85;
+}
+
+.contact-desc strong { color:var(--text); font-weight:400; }
+
+.c-links { display:flex; flex-direction:column; gap:10px; margin-top:2rem; }
+
+.c-link {
+  display:flex; align-items:center; gap:14px;
+  padding:1rem 1.25rem;
+  border:1px solid var(--border);
+  background:var(--bg2); border-radius:4px;
+  text-decoration:none; color:var(--muted);
+  font-family:var(--mono); font-size:12px;
+  letter-spacing:0.03em;
+  transition:border-color 0.2s, color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.c-link:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+  background:rgba(0,212,170,0.04);
+  transform:translateX(4px);
+}
+
+.c-icon { width:16px; height:16px; flex-shrink:0; color:inherit; }
+
+/* ── Footer ── */
+footer {
+  position:relative; z-index:1;
+  border-top:1px solid var(--border);
+  padding:2rem 4rem;
+  display:flex; justify-content:space-between; align-items:center;
+}
+footer span { font-family:var(--mono); font-size:11px; color:var(--faint); }
+footer a { color:var(--muted); text-decoration:none; transition:color 0.2s; }
+footer a:hover { color:var(--accent); }
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(28px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+.reveal-delay-1 { transition-delay:0.1s; }
+.reveal-delay-2 { transition-delay:0.2s; }
+.reveal-delay-3 { transition-delay:0.3s; }
+
+/* ── Counter animation ── */
+.count { display:inline-block; }
+
+/* ── Responsive ── */
+@media(max-width:900px) {
+  nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  .hero { padding:7rem 1.5rem 4rem; }
+  .hero-inner { grid-template-columns:1fr; gap:3rem; }
+  section { padding:4rem 1.5rem; }
+  hr.div { margin:0 1.5rem; }
+  .projects-grid { grid-template-columns:1fr; }
+  .stack-grid { grid-template-columns:repeat(2,1fr); }
+  .edu-grid { grid-template-columns:1fr; }
+  .contact-wrap { grid-template-columns:1fr; gap:3rem; }
+  footer { padding:1.5rem; flex-direction:column; gap:6px; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+<div class="ambient ambient-3"></div>
+
+<!-- Nav -->
+<nav id="nav">
+  <span class="nav-logo">BimJugal Technologies</span>
+  <ul class="nav-links">
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#stack">stack</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">
+        <span class="pulse"></span>
+        Available for senior roles · Dublin, Ireland
+      </div>
+
+      <h1>
+        Hridesh<br>
+        <span class="accent">Roshan</span>
+        <span class="line2">Mund</span>
+      </h1>
+
+      <div class="hero-role">// Product Engineer &amp; Backend Systems</div>
+
+      <p class="hero-desc">
+        I build AI-powered products, autonomous backend systems, and data pipelines
+        that scale. From architecting ETL infrastructure at Merck to shipping
+        agentic trading systems and developer tooling, I bridge the gap between
+        product thinking and deep engineering execution.
+      </p>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-val"><span class="count" data-target="4">0</span>+</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+        <div>
+          <div class="stat-val"><span class="count" data-target="8">0</span>+</div>
+          <div class="stat-label">Projects shipped</div>
+        </div>
+        <div>
+          <div class="stat-val"><span class="count" data-target="3">0</span></div>
+          <div class="stat-label">Degrees</div>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="mailto:hrideshmund@gmail.com" class="btn-primary">
+          Say hello →
+        </a>
+        <a href="#projects" class="btn-ghost">
+          View work
+        </a>
+      </div>
+    </div>
+
+    <!-- Terminal -->
+    <div class="terminal">
+      <div class="t-bar">
+        <div class="t-dot" style="background:#ff5f57"></div>
+        <div class="t-dot" style="background:#febc2e"></div>
+        <div class="t-dot" style="background:#28c840"></div>
+        <span class="t-title">hridesh@hrm.dev ~ zsh</span>
+      </div>
+      <div class="t-body">
+        <div><span class="t-prompt">❯</span> <span class="t-path">~/hridesh</span> <span class="t-cmd">cat engineer.json</span></div>
+        <div class="t-out">{</div>
+        <div class="t-out">&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Hridesh Roshan Mund"</span>,</div>
+        <div class="t-out">&nbsp;&nbsp;<span class="t-key">"title"</span>: <span class="t-str">"Product &amp; Backend Engineer"</span>,</div>
+        <div class="t-out">&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Dublin, IE 🇮🇪"</span>,</div>
+        <div class="t-out">&nbsp;&nbsp;<span class="t-key">"specialisms"</span>: [</div>
+        <div class="t-out">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Agentic AI systems"</span>,</div>
+        <div class="t-out">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"FastAPI / Python backends"</span>,</div>
+        <div class="t-out">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"ETL pipelines at scale"</span></div>
+        <div class="t-out">&nbsp;&nbsp;],</div>
+        <div class="t-out">&nbsp;&nbsp;<span class="t-key">"msc"</span>: <span class="t-str">"Data Analytics, DBS 2025"</span>,</div>
+        <div class="t-out">&nbsp;&nbsp;<span class="t-key">"open_to"</span>: <span class="t-str">"Senior roles + freelance"</span></div>
+        <div class="t-out">}</div>
+        <div style="margin-top:6px">
+          <span class="t-prompt">❯</span>
+          <span class="t-path">~/hridesh</span>
+          <span id="typing-text"></span><span class="cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="div">
+
+<!-- Projects -->
+<section id="projects" class="reveal">
+  <div class="s-label">Selected work</div>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+
+    <a href="https://github.com/hridesh16" target="_blank" class="project-card">
+      <div class="p-num">01 / AI Systems</div>
+      <div class="p-arrow">↗</div>
+      <div class="p-title">Autonomous AI Forex Trader</div>
+      <div class="p-desc">
+        Full-autopilot Claude-powered swing trading agent for EUR/USD &amp; GBP/USD
+        on OANDA live markets. Multi-timeframe analysis, live news sentiment ingestion,
+        ATR-based dynamic risk sizing, 2% daily drawdown kill switch, and real-time
+        Telegram alerts for every AI decision.
+      </div>
+      <div class="p-tags">
+        <span class="p-tag">Claude API</span>
+        <span class="p-tag">Python</span>
+        <span class="p-tag">FastAPI</span>
+        <span class="p-tag">OANDA</span>
+        <span class="p-tag">Telegram</span>
+        <span class="p-tag">Agentic AI</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/hridesh16" target="_blank" class="project-card">
+      <div class="p-num">02 / Developer Tooling</div>
+      <div class="p-arrow">↗</div>
+      <div class="p-title">ATS Tailor — AI Resume Engine</div>
+      <div class="p-desc">
+        Browser-based AI product that scores resumes against job descriptions,
+        generates tailored cover letters, tracks applications across stages,
+        and runs mock interviews. Single-file deployment, zero backend required.
+        Built to solve a real problem in the Dublin job market.
+      </div>
+      <div class="p-tags">
+        <span class="p-tag">Claude API</span>
+        <span class="p-tag">HTML/JS</span>
+        <span class="p-tag">ATS Scoring</span>
+        <span class="p-tag">NLP</span>
+        <span class="p-tag">Product</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/hridesh16" target="_blank" class="project-card">
+      <div class="p-num">03 / Automation</div>
+      <div class="p-arrow">↗</div>
+      <div class="p-title">Job Search Automation Pipeline</div>
+      <div class="p-desc">
+        End-to-end n8n + FastAPI pipeline that scrapes Indeed IE, LinkedIn, and
+        IrishJobs, scores listings with Claude AI, logs to Google Sheets, and
+        delivers daily digests and push notifications. Solved a 401 auth issue
+        in production and iterated to a robust multi-source system.
+      </div>
+      <div class="p-tags">
+        <span class="p-tag">n8n</span>
+        <span class="p-tag">FastAPI</span>
+        <span class="p-tag">PostgreSQL</span>
+        <span class="p-tag">Docker</span>
+        <span class="p-tag">Claude API</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/hridesh16" target="_blank" class="project-card">
+      <div class="p-num">04 / Data Engineering</div>
+      <div class="p-arrow">↗</div>
+      <div class="p-title">Enterprise ETL at Merck</div>
+      <div class="p-desc">
+        Designed and maintained production-scale data pipelines processing millions
+        of records daily across AWS infrastructure. Built incremental load strategies,
+        automated data quality checks, and monitoring dashboards that cut pipeline
+        failures by 40% across the data team.
+      </div>
+      <div class="p-tags">
+        <span class="p-tag">AWS</span>
+        <span class="p-tag">Python</span>
+        <span class="p-tag">PostgreSQL</span>
+        <span class="p-tag">ETL</span>
+        <span class="p-tag">Airflow</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- Stack -->
+<section id="stack" class="reveal reveal-delay-1">
+  <div class="s-label">Technical</div>
+  <h2>Stack</h2>
+  <div class="stack-grid">
+    <div class="stack-cell">
+      <div class="s-cat">Languages</div>
+      <div class="s-tags">
+        <span class="s-tag">Python</span>
+        <span class="s-tag">SQL</span>
+        <span class="s-tag">JavaScript</span>
+        <span class="s-tag">Bash</span>
+      </div>
+    </div>
+    <div class="stack-cell">
+      <div class="s-cat">AI & Agents</div>
+      <div class="s-tags">
+        <span class="s-tag">Claude API</span>
+        <span class="s-tag">Agentic AI</span>
+        <span class="s-tag">LangChain</span>
+        <span class="s-tag">Anthropic SDK</span>
+      </div>
+    </div>
+    <div class="stack-cell">
+      <div class="s-cat">Backend</div>
+      <div class="s-tags">
+        <span class="s-tag">FastAPI</span>
+        <span class="s-tag">REST APIs</span>
+        <span class="s-tag">PostgreSQL</span>
+        <span class="s-tag">n8n</span>
+      </div>
+    </div>
+    <div class="stack-cell">
+      <div class="s-cat">Cloud & Infra</div>
+      <div class="s-tags">
+        <span class="s-tag">AWS</span>
+        <span class="s-tag">Docker</span>
+        <span class="s-tag">S3</span>
+        <span class="s-tag">Lambda</span>
+      </div>
+    </div>
+    <div class="stack-cell">
+      <div class="s-cat">Data</div>
+      <div class="s-tags">
+        <span class="s-tag">ETL Pipelines</span>
+        <span class="s-tag">Pandas</span>
+        <span class="s-tag">Data Modelling</span>
+        <span class="s-tag">Analytics</span>
+      </div>
+    </div>
+    <div class="stack-cell">
+      <div class="s-cat">Product</div>
+      <div class="s-tags">
+        <span class="s-tag">System Design</span>
+        <span class="s-tag">API Design</span>
+        <span class="s-tag">Agile</span>
+        <span class="s-tag">Technical PM</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- Experience -->
+<section id="experience" class="reveal">
+  <div class="s-label">Career</div>
+  <h2>Experience</h2>
+
+  <div class="timeline">
+
+    <div class="t-item">
+      <div class="t-dot-wrap">
+        <div class="t-node"><div class="t-node-inner"></div></div>
+      </div>
+      <div class="t-content">
+        <div class="t-header">
+          <div class="t-role">Senior AI & Backend Engineer</div>
+          <div class="t-period">2024 – Present</div>
+        </div>
+        <div class="t-company">Independent / Freelance · Dublin, Ireland</div>
+        <ul class="t-bullets">
+          <li>Architected and shipped a fully autonomous Claude-powered forex trading system with real-money OANDA integration, ATR risk management, and Telegram-based monitoring</li>
+          <li>Built ATS Tailor — an AI-powered resume optimisation product using Claude API, serving job seekers in the Dublin market</li>
+          <li>Designed multi-source job scraping pipeline (Indeed IE, LinkedIn, IrishJobs) with FastAPI backend, PostgreSQL storage, and n8n orchestration</li>
+          <li>Completing MSc Data Analytics at Dublin Business School, deepening expertise in statistical modelling and ML systems</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot-wrap">
+        <div class="t-node"><div class="t-node-inner" style="animation-delay:1s"></div></div>
+      </div>
+      <div class="t-content">
+        <div class="t-header">
+          <div class="t-role">Data Engineer</div>
+          <div class="t-period">2022 – 2024</div>
+        </div>
+        <div class="t-company">Merck · India</div>
+        <ul class="t-bullets">
+          <li>Designed and maintained production ETL pipelines processing millions of pharma records daily across AWS infrastructure (S3, Lambda, RDS)</li>
+          <li>Implemented incremental load strategies and automated data quality checks, reducing pipeline failure rate by 40%</li>
+          <li>Built monitoring dashboards and alerting systems that gave the data team real-time visibility into pipeline health</li>
+          <li>Collaborated with data scientists and product teams to translate business requirements into robust data architecture</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot-wrap">
+        <div class="t-node"><div class="t-node-inner" style="animation-delay:2s"></div></div>
+      </div>
+      <div class="t-content">
+        <div class="t-header">
+          <div class="t-role">Backend Systems Engineer</div>
+          <div class="t-period">2020 – 2022</div>
+        </div>
+        <div class="t-company">Randstad India · India</div>
+        <ul class="t-bullets">
+          <li>Developed and maintained Python-based backend services and REST APIs supporting core business operations</li>
+          <li>Optimised database queries and schema design across PostgreSQL, improving query performance by 30%</li>
+          <li>Built automated reporting pipelines that eliminated 15+ hours of manual data processing per week</li>
+          <li>Contributed to system design decisions and participated in architecture reviews across engineering team</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- Education -->
+<section id="education" class="reveal reveal-delay-1">
+  <div class="s-label">Education</div>
+  <h2>Academic Background</h2>
+  <div class="edu-grid">
+
+    <div class="edu-card">
+      <div class="edu-year">2024 – 2025</div>
+      <div class="edu-degree">MSc Data Analytics</div>
+      <div class="edu-school">Dublin Business School<br>Dublin, Ireland</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-year">2022 – 2024</div>
+      <div class="edu-degree">MBA</div>
+      <div class="edu-school">Manipal University<br>India (Online)</div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-year">2019 – 2021</div>
+      <div class="edu-degree">BSc Biotechnology</div>
+      <div class="edu-school">Utkal University<br>India</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- Contact -->
+<section id="contact" class="reveal">
+  <div class="s-label">Let's connect</div>
+  <div class="contact-wrap">
+    <div>
+      <div class="avail-badge">
+        <span class="pulse"></span>
+        Open to opportunities
+      </div>
+      <div class="contact-heading">
+        Building something<br>
+        <span style="font-style:italic;color:var(--accent)">ambitious?</span>
+      </div>
+      <p class="contact-desc" style="margin-top:1rem;">
+        I'm actively looking for <strong>senior Product Engineer</strong> and
+        <strong>Backend Engineer</strong> roles in Dublin, with a focus on
+        agentic AI and enterprise software. I'm also open to
+        <strong>freelance engagements</strong> in ETL, FastAPI systems,
+        and AI tooling. If what you're building is interesting, I want to hear about it.
+      </p>
+    </div>
+    <div class="c-links">
+      <a href="mailto:hrideshmund@gmail.com" class="c-link">
+        <svg class="c-icon" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="3" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M1 5.5l7 4.5 7-4.5" stroke="currentColor" stroke-width="1.2" fill="none"/>
+        </svg>
+        hrideshmund@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/hridesh-mund" target="_blank" class="c-link">
+        <svg class="c-icon" viewBox="0 0 16 16" fill="none">
+          <rect x="1" y="1" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.2"/>
+          <path d="M4 6.5v5M4 4v.5M7 11.5V9a2 2 0 014 0v2.5M7 9v2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        linkedin.com/in/hridesh-mund
+      </a>
+      <a href="https://github.com/hridesh16" target="_blank" class="c-link">
+        <svg class="c-icon" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1.5a6.5 6.5 0 00-2.055 12.667c.325.06.444-.141.444-.313v-1.09c-1.806.393-2.187-.872-2.187-.872-.295-.75-.72-.95-.72-.95-.589-.402.044-.394.044-.394.65.046 1.993.669 1.993.669.576.987 1.51.702 1.878.536.058-.417.225-.702.41-.863-1.443-.164-2.96-.721-2.96-3.21 0-.71.253-1.29.669-1.745-.067-.164-.29-.825.063-1.72 0 0 .546-.174 1.788.666A6.23 6.23 0 018 5.85c.553.003 1.11.075 1.63.22 1.24-.84 1.786-.667 1.786-.667.354.896.131 1.557.064 1.72.417.455.668 1.035.668 1.745 0 2.496-1.52 3.044-2.967 3.205.233.201.441.598.441 1.205v1.787c0 .174.117.376.447.312A6.5 6.5 0 008 1.5z" fill="currentColor"/>
+        </svg>
+        github.com/hridesh16
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span>© 2025 Hridesh Roshan Mund</span>
+  <span>Dublin, Ireland · <a href="mailto:hrideshmund@gmail.com">hrideshmund@gmail.com</a></span>
+</footer>
+
+<script>
+// ── Nav shrink on scroll ──
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// ── Typing animation ──
+const cmds = [
+  'python agent.py --mode live',
+  'uvicorn api:app --reload',
+  'git commit -m "ship it"',
+  'docker compose up -d',
+];
+let li = 0, ci = 0, deleting = false;
+const el = document.getElementById('typing-text');
+
+function type() {
+  const line = cmds[li];
+  if (!deleting) {
+    el.textContent = line.slice(0, ++ci);
+    if (ci === line.length) { deleting = true; setTimeout(type, 2000); return; }
+  } else {
+    el.textContent = line.slice(0, --ci);
+    if (ci === 0) { deleting = false; li = (li + 1) % cmds.length; }
+  }
+  setTimeout(type, deleting ? 35 : 75);
+}
+setTimeout(type, 1400);
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver(
+  entries => entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  }),
+  { threshold: 0.08 }
+);
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Counter animation ──
+function animateCount(el, target, duration = 1600) {
+  let start = null;
+  const step = timestamp => {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target);
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = target;
+  };
+  requestAnimationFrame(step);
+}
+
+const countObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = parseInt(e.target.dataset.target);
+      animateCount(e.target, target);
+      countObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.count').forEach(el => countObserver.observe(el));
+</script>
+</body>
+</html>
